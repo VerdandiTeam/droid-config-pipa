@@ -1,0 +1,2 @@
+# Give systemd a device unit for the charger so mce can wait for it.
+ACTION=="add", SUBSYSTEM=="power_supply", KERNEL=="pm8150b-charger", TAG+="systemd", ENV{SYSTEMD_ALIAS}+="/sys/subsystem/power_supply/devices/pm8150b-charger"
