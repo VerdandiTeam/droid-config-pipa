@@ -1,0 +1,32 @@
+#!/bin/sh
+# Set the Wi-Fi MAC from the factory value in persist/wlan/wlan_mac.bin
+# (format: "wlan0=A4E28708ACD9"). ath11k otherwise uses a random/default one.
+
+IFACE="$1"
+PERSIST=/dev/disk/by-partlabel/persist
+FILE=wlan/wlan_mac.bin
+
+MNT=$(findmnt -n -o TARGET -S "$PERSIST" | head -n1)
+if [ -z "$MNT" ]; then
+    MNT=$(mktemp -d) || exit 1
+    mount -o ro "$PERSIST" "$MNT" || { rmdir "$MNT"; exit 1; }
+    TMPMNT=1
+fi
+
+MAC=$(sed -n 's/^wlan0=\([0-9A-Fa-f]\{12\}\).*/\1/p' "$MNT/$FILE" | head -n1 \
+      | sed 's/../&:/g; s/:$//' | tr 'A-F' 'a-f')
+
+if [ -n "$TMPMNT" ]; then
+    umount "$MNT"
+    rmdir "$MNT"
+fi
+
+[ ${#MAC} -eq 17 ] || exit 1
+
+if ip link show "$IFACE" | grep -q '[<,]UP[,>]'; then
+    ip link set "$IFACE" down
+    ip link set "$IFACE" address "$MAC"
+    ip link set "$IFACE" up
+else
+    ip link set "$IFACE" address "$MAC"
+fi

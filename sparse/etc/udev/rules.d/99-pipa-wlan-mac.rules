@@ -1,0 +1,2 @@
+# after 80-net-setup-link.rules so $name is the final name (wlp1s0), not wlan0
+ACTION=="add", SUBSYSTEM=="net", DRIVERS=="ath11k_pci", TAG+="systemd", ENV{SYSTEMD_WANTS}+="pipa-wlan-mac@$name.service"

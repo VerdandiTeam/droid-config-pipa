@@ -1,0 +1,8 @@
+[Unit]
+Description=Set %i MAC address from factory persist data
+BindsTo=sys-subsystem-net-devices-%i.device
+After=sys-subsystem-net-devices-%i.device
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/pipa-wlan-mac %i
