@@ -1,0 +1,11 @@
+#!/bin/sh
+# WORKAROUND: va_macro probes while the ADSP audio PD is still starting, gets
+# -EINVAL from AFE and never retries, so the sound card never appears.
+# Reload it once the ADSP has settled. Remove once fixed in the kernel.
+
+for i in $(seq 1 20); do
+    grep -q "sm8250" /proc/asound/cards && exit 0
+    sleep 1
+done
+
+rmmod snd_soc_lpass_va_macro && modprobe snd_soc_lpass_va_macro

@@ -1,0 +1,11 @@
+[Unit]
+Description=Reload va_macro if the sound card did not come up (workaround)
+After=systemd-modules-load.service systemd-udev-settle.service
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/bin/pipa-audio-retry
+
+[Install]
+WantedBy=multi-user.target

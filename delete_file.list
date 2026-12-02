@@ -1,0 +1,6 @@
+/usr/bin/droid/droid-hal-startup.sh
+/usr/lib/systemd/system/droid-hal-init.service
+/usr/lib/systemd/system/droid-late-start.service
+/usr/lib/systemd/system/actdead.target.wants/droid-hal-init.service
+/usr/lib/systemd/system/graphical.target.wants/droid-hal-init.service
+/usr/lib/systemd/system/graphical.target.wants/droid-late-start.service

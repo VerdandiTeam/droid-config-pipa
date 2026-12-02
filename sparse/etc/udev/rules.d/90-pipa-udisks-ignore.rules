@@ -1,0 +1,3 @@
+# The UFS LUNs only hold Android partitions and the sailfish LVM volume.
+# Keep udisks (and with it the storage UI) away from all of them.
+SUBSYSTEM=="block", KERNEL=="sd[a-f]*", ENV{UDISKS_IGNORE}="1"
