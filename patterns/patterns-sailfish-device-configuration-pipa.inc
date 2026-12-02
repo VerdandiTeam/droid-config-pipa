@@ -20,6 +20,27 @@ Requires: geoclue-provider-mlsdb
 # Devices with 2G or more memory should also include this booster
 Requires: mapplauncherd-booster-silica-qt5-media
 
+
+# bloat
+Recommends: harbour-storeman
+Recommends: sailfishos-chum-gui
+Recommends: punky 
+Recommends: verdandiupdater-sfos
+
+# Remove busybox
+Requires: gnu-bash
+Requires: gnu-coreutils
+Requires: gnu-diffutils
+Requires: gnu-findutils
+Requires: gnu-grep
+Requires: gnu-gzip
+Requires: gnu-sed
+Requires: gnu-tar
+Requires: gnu-which
+
+# VerdandiTeam branding
+Requires: verdanditeam-branding
+
 %description -n patterns-sailfish-device-configuration-pipa
 Pattern with packages for pipa configurations
 
