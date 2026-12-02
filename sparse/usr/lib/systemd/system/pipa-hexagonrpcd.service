@@ -1,0 +1,14 @@
+[Unit]
+Description=Hexagon RPC daemon: serves the SLPI sensor configuration (SSC sensors)
+StartLimitIntervalSec=300
+StartLimitBurst=3
+
+[Service]
+ExecStartPre=/usr/bin/droid/pipa-hexagonrpcd-prepare.sh
+ExecStart=/usr/bin/hexagonrpcd -f /dev/fastrpc-sdsp -d sdsp -s -R /var/lib/hexagonrpcd
+Restart=on-failure
+RestartSec=10
+TimeoutStartSec=300
+
+[Install]
+WantedBy=multi-user.target

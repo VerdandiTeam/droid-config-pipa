@@ -15,6 +15,11 @@ Requires: droid-hal-version-pipa
 # Marks the A/B slot as successfully booted
 Requires: qbootctl
 
+# Sensors: SSC on the SLPI via hexagonrpcd + libssc
+Requires: hexagonrpc
+Requires: libssc
+Requires: sensorfw-qt5-ssc
+
 # Graphics (mesa)
 Requires: mesa-dri-drivers
 Requires: mesa-libEGL
