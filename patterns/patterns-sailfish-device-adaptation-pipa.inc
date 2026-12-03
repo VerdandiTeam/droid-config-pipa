@@ -33,6 +33,8 @@ Requires: qt5-plugin-generic-evdev
 
 # Pulseaudio
 Requires: pulseaudio-module-keepalive
+# Swap speaker channels with the screen orientation
+Requires: pipa-audio-rotation
 
 # These need to be per-device due to differing backends (fbdev, eglfs, hwc, ..?)
 Requires: qt5-qtwayland-wayland_egl
