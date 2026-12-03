@@ -74,6 +74,10 @@ Requires: alsa-ucm-conf
 # Cameras
 Requires: v4l-utils
 
+# Flashlight: torch through /sys/class/leds/white:flash, plus its Settings page
+Requires: sysfs-flashlight
+Requires: jolla-settings-system-flashlight
+
 %description -n patterns-sailfish-device-adaptation-pipa
 Pattern with packages for pipa HW Adaptation
 
