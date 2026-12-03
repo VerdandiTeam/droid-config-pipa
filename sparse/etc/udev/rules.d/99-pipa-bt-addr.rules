@@ -1,0 +1,2 @@
+# Set the factory Bluetooth address (see pipa-bt-addr).
+ACTION=="add", SUBSYSTEM=="bluetooth", KERNEL=="hci[0-9]*", ENV{DEVTYPE}=="host", TAG+="systemd", ENV{SYSTEMD_WANTS}+="pipa-bt-addr@%k.service"
